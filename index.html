@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고재광 교수 포트폴리오 | 동양미래대학교 로봇소프트웨어과</title>
+    <meta name="description" content="동양미래대학교 로봇소프트웨어과 교수 임용을 위한 전문성 및 교육 철학 포트폴리오">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #E6007E; /* SK Red-ish Magenta */
+            --secondary: #FF5A00; /* SK Orange */
+            --accent: #4A90E2;
+            --bg: #ffffff;
+            --bg-alt: #f9f9fb;
+            --text: #1d1d1f;
+            --text-light: #86868b;
+            --glass: rgba(255, 255, 255, 0.85);
+            --border: rgba(0, 0, 0, 0.08);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; font-family: var(--font-main); }
+
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+        /* GNB */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.5rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); z-index: 1000; transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 100px 10% 0;
+            background: radial-gradient(circle at top right, rgba(230, 0, 126, 0.05), transparent),
+                        radial-gradient(circle at bottom left, rgba(255, 90, 0, 0.05), transparent);
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: -1.5px; }
+        .hero p { font-size: 1.15rem; color: var(--text-light); max-width: 700px; margin-bottom: 2.5rem; word-break: keep-all; }
+
+        .btn-primary {
+            padding: 1rem 2.5rem; background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white; border: none; border-radius: 50px; font-weight: 600; font-size: 1rem;
+            cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; text-decoration: none; display: inline-block;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(230, 0, 126, 0.25); }
+
+        /* Sections */
+        section { padding: 100px 10%; }
+        .section-title { margin-bottom: 3.5rem; text-align: center; }
+        .section-title h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.8rem; letter-spacing: -1px; }
+        .section-title p { color: var(--text-light); font-size: 1.1rem; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+
+        /* Cards with Metrics */
+        .card {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem 2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .card:hover { border-color: var(--primary); transform: translateY(-8px); box-shadow: var(--card-shadow); }
+        .card h3 { font-size: 1.4rem; margin-bottom: 1rem; font-weight: 700; }
+        .card p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1; }
+        
+        .card .tag {
+            align-self: flex-start; padding: 0.4rem 1rem; background: rgba(230, 0, 126, 0.08); color: var(--primary);
+            border-radius: 30px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.5rem;
+        }
+
+        /* Data Metrics Visualization */
+        .metric-container { margin-top: auto; padding-top: 1.5rem; border-top: 1px dashed var(--border); }
+        .metric-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .metric-value { color: var(--primary); font-weight: 800; font-size: 1.1rem; }
+        .metric-bar-bg { width: 100%; height: 8px; background-color: #f0f0f5; border-radius: 10px; overflow: hidden; }
+        .metric-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 10px; width: 0; transition: width 1.5s ease-out; }
+
+        /* Contact & Community Section */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; background: var(--bg-alt); padding: 3rem; border-radius: 24px; }
+        .contact-info-block { margin-bottom: 2.5rem; }
+        .contact-info-block h4 { font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--text); }
+        .contact-info-block p { color: var(--text-light); }
+
+        .form-group { margin-bottom: 1.2rem; }
+        input, textarea {
+            width: 100%; padding: 1.2rem; border: 1px solid var(--border); border-radius: 12px;
+            background: var(--bg); color: var(--text); font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(230, 0, 126, 0.1); }
+
+        /* Community Feedback Board */
+        .feedback-board { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; display: flex; flex-direction: column; max-height: 550px;}
+        .feedback-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem; }
+        .feedback-header h3 { font-size: 1.2rem; }
+        .badge { background: var(--primary); color: white; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        
+        .comments-list { overflow-y: auto; padding-right: 10px; flex-grow: 1; }
+        .comments-list::-webkit-scrollbar { width: 6px; }
+        .comments-list::-webkit-scrollbar-thumb { background-color: #ddd; border-radius: 10px; }
+        
+        .comment-item { padding: 1.2rem; border-radius: 12px; background: var(--bg-alt); margin-bottom: 1rem; animation: slideIn 0.4s ease forwards; }
+        .comment-meta { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; }
+        .comment-author { font-weight: 700; color: var(--text); }
+        .comment-date { color: var(--text-light); }
+        .comment-text { font-size: 0.95rem; color: var(--text); line-height: 1.5; }
+        
+        .no-comments { text-align: center; color: var(--text-light); padding: 2rem 0; font-size: 0.9rem; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Scroll Animation Classes */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .nav-links { display: none; }
+            .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GNB -->
+    <nav id="gnb">
+        <div class="logo">DMU ROBOTICS</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#competencies">역량 & 성과</a></li>
+            <li><a href="#vision">교육 비전</a></li>
+            <li><a href="#contact">커뮤니티 & 연락처</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero reveal active">
+        <div style="background: rgba(230, 0, 126, 0.1); color: var(--primary); padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; margin-bottom: 24px; letter-spacing: 0.5px;">
+            Faculty Candidate Portfolio
+        </div>
+        <h1>로봇소프트웨어의 미래,<br><span style="color: var(--primary);">데이터 기반 현장 교육</span>으로 엽니다.</h1>
+        <p>동양미래대학교 로봇소프트웨어과와 함께 4차 산업혁명을 선도할 창의적 융합 인재를 양성하는 검증된 실무 전문가, 고재광입니다.</p>
+        <div style="margin-top: 10px;">
+            <a href="#competencies" class="btn-primary">수치화된 핵심 성과 보기</a>
+        </div>
+    </header>
+
+    <!-- 핵심 역량 (수치화 및 시각화 강화) -->
+    <section id="competencies">
+        <div class="section-title reveal">
+            <h2>Data-Driven Expertise</h2>
+            <p>프로젝트 실적과 객관적인 성과 수치로 증명하는 4대 핵심 전문 분야입니다.</p>
+        </div>
+        <div class="grid">
+            <!-- Card 1 -->
+            <div class="card reveal" data-delay="0">
+                <span class="tag">Digital & AI</span>
+                <h3>지능형 제어 시스템</h3>
+                <p>AI 기반 로봇 자율 주행 및 정밀 제어 알고리즘 최적화. 딥러닝 기반 객체 인식 시스템 구축 실적 보유.</p>
+                <div class="metric-container">
+                    <div class="metric-header">
+                        <span>객체 인식률 (Vision AI)</span>
+                        <span class="metric-value">98.5%</span>
+                    </div>
+                    <div class="metric-bar-bg">
+                        <div class="metric-bar-fill" data-width="98.5%"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card reveal" data-delay="1">
+                <span class="tag">Robotics</span>
+                <h3>산업용 협동 로봇</h3>
+                <p>PLC 및 로봇 프로그래밍 실무 전문성. 스마트팩토리 공정 자동화 라인 설계 및 H사/S사 시운전 성공.</p>
+                <div class="metric-container">
+                    <div class="metric-header">
+                        <span>공정 택트타임(Tact Time) 단축</span>
+                        <span class="metric-value">22% 개선</span>
+                    </div>
+                    <div class="metric-bar-bg">
+                        <div class="metric-bar-fill" data-width="78%"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card reveal" data-delay="2">
+                <span class="tag">Semiconductor</span>
+                <h3>반도체 장비 S/W</h3>
+                <p>웨이퍼 이송 로봇(EFEM) 정밀 제어 소프트웨어 개발. 진동 저감 알고리즘 적용으로 수율 향상 기여.</p>
+                <div class="metric-container">
+                    <div class="metric-header">
+                        <span>웨이퍼 이송 효율 향상</span>
+                        <span class="metric-value">15.3%</span>
+                    </div>
+                    <div class="metric-bar-bg">
+                        <div class="metric-bar-fill" data-width="85%"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="card reveal" data-delay="3">
+                <span class="tag">Embedded</span>
+                <h3>실시간 OS & 펌웨어</h3>
+                <p>RTOS 기반 고신뢰성 제어 시스템 개발. 멀티스레드 환경 최적화를 통한 하드웨어 응답 속도 개선.</p>
+                <div class="metric-container">
+                    <div class="metric-header">
+                        <span>시스템 응답 지연(Latency) 감소</span>
+                        <span class="metric-value">35ms ➔ 8ms</span>
+                    </div>
+                    <div class="metric-bar-bg">
+                        <div class="metric-bar-fill" data-width="92%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 교육 비전 -->
+    <section id="vision" style="background: var(--bg-alt);">
+        <div class="section-title reveal">
+            <h2>Educational Vision</h2>
+            <p>실질적인 기술력과 인성을 겸비한 전문 인재 양성 로드맵</p>
+        </div>
+        <div class="grid">
+            <div class="card reveal" data-delay="0" style="background: var(--bg);">
+                <div style="font-size: 2rem; margin-bottom: 10px;">🛠️</div>
+                <h3>몰입형 커리큘럼</h3>
+                <p>PLC 실무에서 반도체 장비 S/W까지, 산업 현장과 동일한 환경의 프로젝트 중심 교육(PBL) 지향.</p>
+                
+                <!-- 시각 자료 영역: PLC 작업 -->
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--border);">
+                    <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600; display: block; margin-bottom: 10px;">PBL Case: PLC 제어 실무</span>
+                    <img src="스크린샷 2026-03-18 192308.png" alt="산업 현장과 동일한 PLC 래더 프로그래밍 환경" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                </div>
+            </div>
+            <div class="card reveal" data-delay="1" style="background: var(--bg);">
+                <div style="font-size: 2rem; margin-bottom: 10px;">🤝</div>
+                <h3>학생 중심 멘토링</h3>
+                <p>전공 동아리 활성화 및 산학 협력 프로젝트 참여 기회 확대를 통한 학생 취업 경쟁력 강화.</p>
+                
+                <!-- 시각 자료 영역 -->
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--border);">
+                    <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600; display: block; margin-bottom: 10px;">Mentoring Case: 동아리 로봇 설계</span>
+                    <img src="스크린샷 2026-04-23 011722.png" alt="학생 멘토링 성과물 - 로봇 다리 설계도" style="width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                </div>
+            </div>
+            <div class="card reveal" data-delay="2" style="background: var(--bg);">
+                <div style="font-size: 2rem; margin-bottom: 10px;">🚀</div>
+                <h3>미래 기술 대응</h3>
+                <p>로봇소프트웨어과의 특색에 맞춘 AI 융합 교과목 개발 및 지역 산업 연계 기술 지원.</p>
+                
+                <!-- 시각 자료 영역: 깔끔하게 정리된 동영상 태그 -->
+                <div style="margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--border);">
+                    <span style="font-size: 0.8rem; color: var(--primary); font-weight: 600; display: block; margin-bottom: 10px;">Demonstration: 자율주행 알고리즘 검증</span>
+                    <video src="KakaoTalk_20260423_013101724.mp4" controls autoplay loop muted playsinline style="width: 100%; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05);"></video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 소통 & 커뮤니티 -->
+    <section id="contact">
+        <div class="section-title reveal">
+            <h2>Community & Contact</h2>
+            <p>동료 여러분의 솔직한 평가와 응원 한 줄을 남겨주세요.</p>
+        </div>
+        
+        <div class="contact-wrapper reveal">
+            <!-- 좌측: 연락처 및 폼 -->
+            <div>
+                <div style="display: flex; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <div class="contact-info-block" style="margin-bottom: 0;">
+                        <h4>Email</h4>
+                        <p>hong.robotics@email.com</p>
+                    </div>
+                    <div class="contact-info-block" style="margin-bottom: 0;">
+                        <h4>Location</h4>
+                        <p>동양미래대학교 (예정)</p>
+                    </div>
+                </div>
+                
+                <form id="commentForm">
+                    <div class="form-group">
+                        <input type="text" id="authorName" placeholder="성함 또는 닉네임 (소속)" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="commentContent" rows="4" placeholder="포트폴리오에 대한 평가나 조언을 남겨주세요." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">동료 평가 남기기</button>
+                </form>
+            </div>
+
+            <!-- 우측: 피드백 게시판 (로컬 스토리지 연동 + 사진 영역 추가) -->
+            <div class="feedback-board">
+                <div class="feedback-header">
+                    <h3>💬 동료 한 줄 평</h3>
+                    <span class="badge" id="commentCount">0건</span>
+                </div>
+                
+                <!-- 추가될 커뮤니티 사진 자리 표시자 -->
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="width: 100%; padding: 20px; text-align: center; background: #f0f0f5; border-radius: 8px; border: 1px dashed #ccc; color: var(--text-light); font-size: 0.9rem;">
+                        📷 <br>사진을 업로드하시면 이곳에 표시됩니다.
+                    </div>
+                    <!-- 실제 사진 적용 시 위 div를 지우고 아래 img 주석을 해제하여 사용하세요. -->
+                    <!-- <img src="보내주실사진파일명.png" alt="커뮤니티 활동 사진" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);"> -->
+                </div>
+
+                <div class="comments-list" id="commentsList">
+                    <!-- JS로 댓글이 렌더링되는 영역 -->
+                    <div class="no-comments">첫 번째 평가를 남겨주세요!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px 10%; text-align: center; border-top: 1px solid var(--border); color: var(--text-light); font-size: 0.9rem;">
+        <p>&copy; 2026 Candidate Hong Gil-dong. Designed for Dongyang Mirae University.</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">Evaluation Optimized (Metrics & Community) | Mobile Responsive</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. GNB Scroll Effect
+            const nav = document.getElementById('gnb');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.style.padding = '1rem 5%';
+                    nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.05)';
+                } else {
+                    nav.style.padding = '1.5rem 5%';
+                    nav.style.boxShadow = 'none';
+                }
+            });
+
+            // 2. Advanced Scroll Animations (Stagger Effect & Progress Bars)
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.getAttribute('data-delay');
+                        if (delay) {
+                            entry.target.style.transitionDelay = `${delay * 0.15}s`;
+                        }
+                        entry.target.classList.add('active');
+
+                        const bars = entry.target.querySelectorAll('.metric-bar-fill');
+                        bars.forEach(bar => {
+                            setTimeout(() => {
+                                bar.style.width = bar.getAttribute('data-width');
+                            }, delay ? delay * 150 + 300 : 300);
+                        });
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 3. Smooth Scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 4. Community Feedback Logic (Local Storage 기반 자유게시판 - 원상 복구 완료)
+            const commentForm = document.getElementById('commentForm');
+            const commentsList = document.getElementById('commentsList');
+            const commentCount = document.getElementById('commentCount');
+            const STORAGE_KEY = 'portfolio_feedback_v1';
+
+            const formatDate = (date) => {
+                const d = new Date(date);
+                return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            };
+
+            const renderComments = () => {
+                const comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                commentCount.textContent = `${comments.length}건`;
+
+                if (comments.length === 0) {
+                    commentsList.innerHTML = '<div class="no-comments">아직 등록된 동료 평가가 없습니다.<br>첫 번째 평가를 남겨주세요!</div>';
+                    return;
+                }
+
+                commentsList.innerHTML = comments.map(comment => `
+                    <div class="comment-item">
+                        <div class="comment-meta">
+                            <span class="comment-author">🧑‍💻 ${comment.author}</span>
+                            <span class="comment-date">${formatDate(comment.timestamp)}</span>
+                        </div>
+                        <div class="comment-text">${comment.text.replace(/\n/g, '<br>')}</div>
+                    </div>
+                `).join('');
+            };
+
+            const initDummyData = () => {
+                if (!localStorage.getItem(STORAGE_KEY)) {
+                    const dummyData = [
+                        { author: '김심사위원', text: '프로젝트 성과가 수치로 잘 표현되어 있어 직관적입니다. 구성이 훌륭하네요.', timestamp: Date.now() - 86400000 },
+                        { author: '최엔지니어 (SK)', text: '로봇 제어 부문을 다룬 기술적 깊이가 인상 깊습니다.', timestamp: Date.now() - 3600000 }
+                    ];
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(dummyData));
+                }
+            };
+
+            initDummyData();
+            renderComments();
+
+            if (commentForm) {
+                commentForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const authorInput = document.getElementById('authorName').value.trim();
+                    const textInput = document.getElementById('commentContent').value.trim();
+
+                    if (!authorInput || !textInput) return;
+
+                    const newComment = {
+                        author: authorInput,
+                        text: textInput,
+                        timestamp: Date.now()
+                    };
+
+                    const comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                    comments.unshift(newComment);
+                    
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+                    
+                    commentForm.reset();
+                    renderComments();
+                    
+                    const btn = commentForm.querySelector('button');
+                    const originalText = btn.textContent;
+                    btn.textContent = "✅ 등록 완료!";
+                    btn.style.background = "#28a745";
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.background = "linear-gradient(45deg, var(--primary), var(--secondary))";
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
